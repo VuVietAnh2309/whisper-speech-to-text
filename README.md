@@ -17,8 +17,8 @@ Hãy đảm bảo rằng bạn đã cài đặt Python 3.7+ và các thư viện
 
 1. Clone repository này:
     ```bash
-    git clone https://github.com/your-username/your-repo-name.git
-    cd your-repo-name
+    git clone https://github.com/VuVietAnh2309/Speech-to-text.git
+    cd Speech-to-text
     ```
 
 2. Cài đặt các gói cần thiết:
@@ -44,9 +44,9 @@ Hãy đảm bảo rằng bạn đã cài đặt Python 3.7+ và các thư viện
     huggingface-cli login
     ```
 
-5. Thiết lập **API key của Google Gemini**. Thay thế placeholder trong file `gemini_api.py`:
-    ```python
-    api_key = 'your-api-key-here'
+5. Thiết lập **API key của Google Gemini** qua biến môi trường (không ghi key vào code):
+    ```bash
+    export GEMINI_API_KEY="your-api-key"
     ```
 
 ## Chạy Ứng Dụng
@@ -66,11 +66,21 @@ Lệnh này sẽ khởi chạy giao diện web Gradio, nơi bạn có thể nh�
 3. Ứng dụng sẽ tải xuống âm thanh, chuyển đổi nó thành văn bản, và thêm dấu câu vào văn bản.
 4. Bạn có thể xem văn bản đã xử lý và tải xuống file văn bản.
 
+## Chế độ 2: Video → phụ đề SRT
+
+Tải lên file mp4, nhận file phụ đề `.srt` có timestamp:
+
+```bash
+cd video_to_srt
+python app.py
+```
+
 ## Cấu Trúc Thư Mục
 
 - app.py: Script chính để khởi chạy giao diện Gradio.
 - audio_processing.py: Chứa các hàm tải âm thanh từ YouTube và chuyển đổi nó thành văn bản bằng Whisper.
 - gemini_api.py: Chứa hàm gọi API Google Gemini để xử lý văn bản.
+- video_to_srt/: Chế độ thứ hai — tải lên file video/âm thanh mp4 và nhận file phụ đề **SRT** (Whisper, chạy offline, không cần Gemini).
 - requirements.txt: Danh sách các gói Python cần thiết cho dự án.
 
 ## Lưu ý

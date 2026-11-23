@@ -1,7 +1,8 @@
+import os
 import requests
 
 # Đặt API key của Google Gemini
-api_key = 'AIzaSyD3Hu747dbztC-jogggDfZudh_zYg40PJg'  # Thay bằng API key thực của bạn
+api_key = os.environ["GEMINI_API_KEY"]  # export GEMINI_API_KEY=... trước khi chạy
 
 # URL API của Google Gemini (Gemini 1.5)
 api_url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key={api_key}"
