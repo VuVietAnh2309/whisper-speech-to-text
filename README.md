@@ -17,8 +17,8 @@ Hãy đảm bảo rằng bạn đã cài đặt Python 3.7+ và các thư viện
 
 1. Clone repository này:
     ```bash
-    git clone https://github.com/VuVietAnh2309/Speech-to-text.git
-    cd Speech-to-text
+    git clone https://github.com/VuVietAnh2309/whisper-speech-to-text.git
+    cd whisper-speech-to-text
     ```
 
 2. Cài đặt các gói cần thiết:
