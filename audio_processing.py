@@ -41,10 +41,10 @@ def transcribe_and_process_audio(youtube_url):
     # Gọi API Gemini để tóm tắt văn bản đã hoàn thiện
     summarized_text = call_gemini_api(processed_text, task="summarize")
 
-    # Lưu processed_text vào file
+    # Lưu processed_text (bản transcript đầy đủ) vào file để tải xuống
     transcript_file = "transcript.txt"
     with open(transcript_file, "w", encoding='utf-8') as f:
-        f.write(summarized_text)
+        f.write(processed_text)
 
     # Xóa file âm thanh sau khi xử lý
     os.remove(audio_file)
