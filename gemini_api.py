@@ -1,39 +1,41 @@
 import os
+
 import requests
 
-# Đặt API key của Google Gemini
-api_key = os.environ["GEMINI_API_KEY"]  # export GEMINI_API_KEY=... trước khi chạy
+# Gemini 1.5 đã bị Google gỡ khỏi API; đổi model bằng biến môi trường GEMINI_MODEL nếu cần.
+DEFAULT_MODEL = "gemini-3.6-flash"
+API_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
 
-# URL API của Google Gemini (Gemini 1.5)
-api_url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key={api_key}"
 
-# Hàm gọi API Google Gemini
-def call_gemini_api(text, task="add_punctuation"):
-    headers = {
-        'Content-Type': 'application/json'
-    }
+def _endpoint(model=None):
+    model = model or os.environ.get("GEMINI_MODEL", DEFAULT_MODEL)
+    return f"{API_BASE}/{model}:generateContent"
 
-    # Tùy chỉnh prompt dựa trên tác vụ
-    if task == "add_punctuation":
-        prompt = f"Hãy thêm dấu câu cho đoạn văn sau đây: {text}"
-    elif task == "summarize":
-        prompt = f"Hãy tóm tắt nội dung chính của đoạn văn sau đây: {text}"
 
-    payload = {
-        "contents": [
-            {
-                "parts": [
-                    {"text": prompt}
-                ]
-            }
-        ]
-    }
-    response = requests.post(api_url, json=payload, headers=headers)
-    if response.status_code == 200:
-        result = response.json()
-        try:
-            return result['candidates'][0]['content']['parts'][0]['text']
-        except KeyError:
-            return "Không tìm thấy câu trả lời hợp lệ."
-    else:
+def generate(prompt, api_key=None, model=None, timeout=120):
+    """Gửi một prompt tới Gemini và trả về văn bản của câu trả lời đầu tiên."""
+    api_key = api_key or os.environ.get("GEMINI_API_KEY")
+    if not api_key:
+        raise RuntimeError("Chưa đặt GEMINI_API_KEY (export GEMINI_API_KEY=...)")
+    # Key đi trong header để không lộ ra URL, log hay thông báo lỗi.
+    headers = {"Content-Type": "application/json", "x-goog-api-key": api_key}
+    payload = {"contents": [{"parts": [{"text": prompt}]}]}
+    response = requests.post(_endpoint(model), json=payload, headers=headers, timeout=timeout)
+    if response.status_code != 200:
         return f"Lỗi {response.status_code}: {response.text}"
+    try:
+        return response.json()["candidates"][0]["content"]["parts"][0]["text"]
+    except (KeyError, IndexError):
+        return "Không tìm thấy câu trả lời hợp lệ."
+
+
+PROMPTS = {
+    "add_punctuation": "Hãy thêm dấu câu cho đoạn văn sau đây: {text}",
+    "summarize": "Hãy tóm tắt nội dung chính của đoạn văn sau đây: {text}",
+}
+
+
+def call_gemini_api(text, task="add_punctuation"):
+    if task not in PROMPTS:
+        raise ValueError(f"task không hợp lệ: {task!r} (chọn một trong {sorted(PROMPTS)})")
+    return generate(PROMPTS[task].format(text=text))

@@ -47,6 +47,7 @@ Hãy đảm bảo rằng bạn đã cài đặt Python 3.7+ và các thư viện
 5. Thiết lập **API key của Google Gemini** qua biến môi trường (không ghi key vào code):
     ```bash
     export GEMINI_API_KEY="your-api-key"
+    export GEMINI_MODEL="gemini-3.6-flash"   # tuỳ chọn, đây là giá trị mặc định
     ```
 
 ## Chạy Ứng Dụng
